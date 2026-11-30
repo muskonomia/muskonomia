@@ -12,6 +12,7 @@ export const postsGgpu: Post[] = [
     isoDate: "2026-11-29",
     img: "/img/spacex-gpu-google-colossus.jpg",
     credit: "Hala serwerowa kampusu Colossus w Memphis. Źródło: SpaceX, strona Mid-South.",
+    xPostId: "2127109207392415838",
     body: [
       {
         type: "p",
