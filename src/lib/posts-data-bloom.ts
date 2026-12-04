@@ -12,6 +12,7 @@ export const postsBloom: Post[] = [
     isoDate: "2026-12-01",
     img: "/img/bloom-energy-ogniwa-paliwowe-1600x900.jpg",
     credit: "Modułowe ogniwa paliwowe Bloom Energy przy biurowcu. Źródło: Bloom Energy (press kit)",
+    xPostId: "2127814985111810313",
     body: [
       {
         type: "p",

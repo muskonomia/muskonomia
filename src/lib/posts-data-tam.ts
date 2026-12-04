@@ -13,6 +13,7 @@ export const postsTam: Post[] = [
     img: "/img/tamaulipas-starlink-okladka.jpg",
     credit:
       "Uruchomienie internetu satelitarnego w szkole podstawowej Francisco I. Madero w ejido Carboneros, Ciudad Victoria, Tamaulipas, 28 lutego 2024 r. Źródło: El Universal.",
+    xPostId: "2127476576644218959",
     body: [
       {
         type: "p",

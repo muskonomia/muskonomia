@@ -13,6 +13,7 @@ export const postsWalne: Post[] = [
     img: "/img/tesla-walne-2026-optimus-80-1600x900.jpg",
     credit:
       "Infografika: zgrubne przypuszczenie Elona Muska o podziale przychodów Tesli, walne zgromadzenie 3 grudnia 2026 r. Grafika: muskonomia.pl",
+    xPostId: "2128729853822156892",
     body: [
       {
         type: "p",

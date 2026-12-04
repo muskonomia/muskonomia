@@ -13,6 +13,7 @@ export const postsKyber: Post[] = [
     img: "/img/nvidia-space-computing-1600x900.jpg",
     credit:
       "Ilustracja poglądowa, nie zdjęcie Kyber Galaxy. Źródło: Nvidia, materiał prasowy (Nvidia Newsroom, 1 grudnia 2026 r.)",
+    xPostId: "2128425244541010332",
     body: [
       {
         type: "p",
