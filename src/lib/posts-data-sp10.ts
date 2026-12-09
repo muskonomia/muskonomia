@@ -13,6 +13,7 @@ export const postsSp10: Post[] = [
     img: "/img/spacex-cfo-wells-fargo-1600x900.jpg",
     credit:
       "Bret Johnsen (z lewej), dyrektor finansowy SpaceX, na Wells Fargo TMT Summit 8 grudnia 2026. Źródło: kadr z transmisji rozmowy, opublikowanej przez DogeDesigner na X (https://x.com/cb_doge/status/2130472336487031143).",
+    xPostId: "2130638189819842754",
     body: [
       {
         type: "p",
