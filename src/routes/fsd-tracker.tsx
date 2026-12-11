@@ -56,6 +56,7 @@ function FsdTrackerPage() {
         </div>
         <TexasFleetChart fleet={fleet.teslaTexas} />
         <RegistryTable registry={fleet.registry} />
+        <FloridaRegistry texas={fleet.teslaTexas} />
         <div className="mt-16 grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.7fr)]">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight">Mile na FSD</h2>
@@ -194,6 +195,72 @@ function RegistryTable({ registry }: { registry: TexasRegistry | null }) {
   );
 }
 
+function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
+  const texasCybercab = live?.cybercab ?? 1_224;
+  const texasModelY = live?.modelY ?? 734;
+  const florida = FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY;
+  const texas = texasCybercab + texasModelY;
+  const rows = [
+    { state: "Teksas", cybercab: texasCybercab, modelY: texasModelY, total: texas },
+    { state: "Floryda", cybercab: FLORIDA_REGISTRY.cybercab, modelY: FLORIDA_REGISTRY.modelY, total: florida },
+  ];
+  return (
+    <section className="mt-8 overflow-hidden rounded-2xl border border-border bg-bg/75 backdrop-blur-sm">
+      <div className="px-6 pt-5">
+        <h2 className="font-display text-3xl font-semibold tracking-tight">Rejestr Florydy i suma obu stanów</h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted">
+          Auta Tesli wpisane do rejestru Florydy, według danych Florida DHSMV z wniosku o dostęp do informacji
+          publicznej z {FLORIDA_REGISTRY.asOf}. W przeciwieństwie do rejestru
+          TxDMV te liczby nie odświeżają się same. Zestawienie podał{" "}
+          <a
+            href="https://x.com/SawyerMerritt/status/2131072935544623383"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-fg underline decoration-accent underline-offset-4"
+          >
+            Sawyer Merritt na X
+          </a>
+          .
+        </p>
+      </div>
+      <table className="mt-4 w-full text-sm">
+        <thead>
+          <tr className="text-left text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+            <th className="px-6 py-2 font-semibold">Stan</th>
+            <th className="px-6 py-2 text-right font-semibold">Cybercab</th>
+            <th className="px-6 py-2 text-right font-semibold">Model Y</th>
+            <th className="px-6 py-2 text-right font-semibold">W rejestrze</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.state} className="border-t border-border/70">
+              <td className="px-6 py-2.5">{row.state}</td>
+              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.cybercab)}</td>
+              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.modelY)}</td>
+              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.total)}</td>
+            </tr>
+          ))}
+          <tr className="border-t border-border font-semibold">
+            <td className="px-6 py-3">Razem</td>
+            <td className="px-6 py-3 text-right tabular-nums">
+              {formatMiles(texasCybercab + FLORIDA_REGISTRY.cybercab)}
+            </td>
+            <td className="px-6 py-3 text-right tabular-nums">
+              {formatMiles(texasModelY + FLORIDA_REGISTRY.modelY)}
+            </td>
+            <td className="px-6 py-3 text-right tabular-nums">{formatMiles(texas + florida)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="px-6 py-4 text-sm text-muted">
+        Liczby z Teksasu w tej tabeli to bieżący stan rejestru TxDMV z tabeli powyżej. Wpis w rejestrze to pozwolenie
+        na przewozy, nie liczba aut na ulicy.
+      </p>
+    </section>
+  );
+}
+
 function warsawStamp(ms: number) {
   return new Intl.DateTimeFormat("pl-PL", {
     day: "numeric",
@@ -297,8 +364,14 @@ function barColor(provider: string) {
 }
 
 const ROBOTAXI_LIVE = {
-  miles: 5_522_442,
-  asOf: "18 listopada 2026",
+  miles: 12_124_897,
+  asOf: "11 grudnia 2026",
+} as const;
+
+const FLORIDA_REGISTRY = {
+  cybercab: 215,
+  modelY: 374,
+  asOf: "10 grudnia 2026",
 } as const;
 
 const ROBOTAXI_MILES = {
@@ -441,8 +514,17 @@ function RobotaxiMiles() {
             >
               wpis @robotaxi z 21 października 2026
             </a>
-            . San Antonio z tej listy już jeździ. Na tesla.com/robotaxi 18 listopada jest osiem miast i zdanie o
-            kolejnych, bez nowych nazw.
+            . San Antonio z tej listy już jeździ. Na tesla.com/robotaxi 11 grudnia jest nadal osiem miast i zdanie o
+            kolejnych, bez nowych nazw. Cybercab wozi pasażerów w Miami od 10 grudnia (
+            <a
+              href="https://x.com/robotaxi/status/2131056484650037700"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-fg underline decoration-accent underline-offset-4"
+            >
+              wpis @robotaxi
+            </a>
+            ).
           </p>
         </div>
       </div>
