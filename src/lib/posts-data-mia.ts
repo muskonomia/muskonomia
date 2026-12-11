@@ -13,6 +13,7 @@ export const postsMia: Post[] = [
     img: "/img/cybercab-miami-okladka-1600x900.jpg",
     credit:
       "Zapowiedź startu Cybercaba w Miami. Fot. Tesla. Źródło: kadr z filmu w oficjalnym wpisie konta Robotaxi z 1 grudnia 2026 (https://x.com/robotaxi/status/2127949844925026805).",
+    xPostId: "2131269467359383714",
     body: [
       {
         type: "p",
