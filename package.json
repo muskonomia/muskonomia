@@ -6,8 +6,10 @@
   "overrides": {
     "cross-spawn": "7.1.2",
     "minimatch": "11.0.10",
+    "flatted": "^3.5.0",
+    "js-yaml": "^4.3.3",
     "nf3": "0.3.17",
-    "seroval": "^1.8.2",
+    "seroval": "^1.8.6",
     "seroval-plugins": "^1.8.0"
   },
   "scripts": {
