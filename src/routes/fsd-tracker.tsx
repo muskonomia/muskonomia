@@ -196,7 +196,7 @@ function RegistryTable({ registry }: { registry: TexasRegistry | null }) {
 }
 
 function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
-  const texasCybercab = live?.cybercab ?? 1_224;
+  const texasCybercab = live?.cybercab ?? 1_561;
   const texasModelY = live?.modelY ?? 734;
   const florida = FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY;
   const texas = texasCybercab + texasModelY;
@@ -211,7 +211,8 @@ function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Auta Tesli wpisane do rejestru Florydy, według danych Florida DHSMV z wniosku o dostęp do informacji
           publicznej z {FLORIDA_REGISTRY.asOf}. W przeciwieństwie do rejestru
-          TxDMV te liczby nie odświeżają się same. Zestawienie podał{" "}
+          TxDMV te liczby nie odświeżają się same. Na 12 grudnia robotaxitracker.com nadal podaje dla Florydy 589 aut,
+          więc nowszego odczytu nie ma. Zestawienie podał{" "}
           <a
             href="https://x.com/SawyerMerritt/status/2131072935544623383"
             target="_blank"
@@ -256,6 +257,20 @@ function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
       <p className="px-6 py-4 text-sm text-muted">
         Liczby z Teksasu w tej tabeli to bieżący stan rejestru TxDMV z tabeli powyżej. Wpis w rejestrze to pozwolenie
         na przewozy, nie liczba aut na ulicy.
+      </p>
+      <p className="px-6 pb-4 text-sm text-muted">
+        Miami: na imprezie startowej 10 grudnia Eric Earley z Tesli powiedział, że w aktywnej flocie jest około 200
+        Cybercabów, a 11 grudnia miało dojść około 100 kolejnych, razem około 300 (relacja{" "}
+        <a
+          href="https://x.com/SawyerMerritt/status/2131172877269348369"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-fg underline decoration-accent underline-offset-4"
+        >
+          Sawyera Merritta
+        </a>
+        ). Tesla nie opublikowała własnej liczby floty w Miami, a doniesienia o setce kolejnych aut nie są jeszcze
+        potwierdzone.
       </p>
     </section>
   );
@@ -364,8 +379,8 @@ function barColor(provider: string) {
 }
 
 const ROBOTAXI_LIVE = {
-  miles: 12_124_897,
-  asOf: "11 grudnia 2026",
+  miles: 12_370_313,
+  asOf: "12 grudnia 2026",
 } as const;
 
 const FLORIDA_REGISTRY = {
@@ -514,7 +529,7 @@ function RobotaxiMiles() {
             >
               wpis @robotaxi z 21 października 2026
             </a>
-            . San Antonio z tej listy już jeździ. Na tesla.com/robotaxi 11 grudnia jest nadal osiem miast i zdanie o
+            . San Antonio z tej listy już jeździ. Na tesla.com/robotaxi 12 grudnia jest nadal osiem miast i zdanie o
             kolejnych, bez nowych nazw. Cybercab wozi pasażerów w Miami od 10 grudnia (
             <a
               href="https://x.com/robotaxi/status/2131056484650037700"
