@@ -41,7 +41,7 @@ export const postsMia: Post[] = [
       },
       {
         type: "p",
-        text: "Liczba Cybercabów w Teksasie rośnie z tygodnia na tydzień. W rejestrze pojazdów autonomicznych Teksasu Tesla Robotaxi LLC ma 1561 Cybercabów i 734 Modele Y, razem 2295 aut, czyli 68% Cybercabów. To odczyt z 12 grudnia ([Robotaxi Tracker](https://robotaxitracker.com/)). W jeden dzień zarejestrowano 337 Cybercabów, najwięcej w historii rejestru ([Sawyer Merritt](https://x.com/SawyerMerritt/status/2131547392231063673)). Tydzień wcześniej, 27 listopada, Cybercabów było 1107, a 20 listopada 773. Razem z Florydą, gdzie rejestr DHSMV z 10 grudnia pokazuje 589 aut, w obu stanach jest 2884 robotaxi. Rejestr obejmuje auta uprawnione do jazdy bez kierowcy, niekoniecznie wszystkie są jednocześnie w ruchu.",
+        text: "Liczba Cybercabów w Teksasie rośnie z tygodnia na tydzień. W rejestrze pojazdów autonomicznych Teksasu Tesla Robotaxi LLC ma 1561 Cybercabów i 734 Modele Y, razem 2295 aut, czyli 68% Cybercabów. To odczyt z 12 grudnia ([Robotaxi Tracker](https://robotaxitracker.com/)). W jeden dzień zarejestrowano 337 Cybercabów, najwięcej w historii rejestru ([Sawyer Merritt](https://x.com/SawyerMerritt/status/2131547392231063673)). 26 listopada Cybercabów było 1107, a 17 listopada 773. Razem z Florydą, gdzie rejestr DHSMV z 10 grudnia pokazuje 589 aut, w obu stanach jest 2884 robotaxi. Rejestr obejmuje auta uprawnione do jazdy bez kierowcy, niekoniecznie wszystkie są jednocześnie w ruchu.",
       },
       {
         type: "p",
@@ -54,7 +54,7 @@ export const postsMia: Post[] = [
       { type: "h3", text: "Źródła" },
       {
         type: "p",
-        text: "Robotaxi (X), Sawyer Merritt (X), Mafi Taye (X), Miami Herald, NBC 6 South Florida, Not a Tesla App, Tesla Mag, oficjalny wpis Tesli (X), Drive Tesla",
+        text: "Robotaxi (X), Sawyer Merritt (X), Mafi Taye (X), Miami Herald, NBC 6 South Florida, Not a Tesla App, Robotaxi Tracker, oficjalny wpis Tesli (X), Drive Tesla",
       },
     ],
   },
