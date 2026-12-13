@@ -14,6 +14,7 @@ import { Route as FsdTrackerRouteImport } from './routes/fsd-tracker'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OSerwisieRouteImport } from './routes/o-serwisie'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
+import { Route as RobotaxiTrackerRouteImport } from './routes/robotaxi-tracker'
 import { Route as SzukajRouteImport } from './routes/szukaj'
 import { Route as ArchiwumIndexRouteImport } from './routes/archiwum.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -49,6 +50,11 @@ const OSerwisieRoute = OSerwisieRouteImport.update({
 const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
   id: '/polityka-prywatnosci',
   path: '/polityka-prywatnosci',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotaxiTrackerRoute = RobotaxiTrackerRouteImport.update({
+  id: '/robotaxi-tracker',
+  path: '/robotaxi-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SzukajRoute = SzukajRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/o-serwisie': typeof OSerwisieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/robotaxi-tracker': typeof RobotaxiTrackerRoute
   '/szukaj': typeof SzukajRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/huby/$slug': typeof HubySlugRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/o-serwisie': typeof OSerwisieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/robotaxi-tracker': typeof RobotaxiTrackerRoute
   '/szukaj': typeof SzukajRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/huby/$slug': typeof HubySlugRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/o-serwisie': typeof OSerwisieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/robotaxi-tracker': typeof RobotaxiTrackerRoute
   '/szukaj': typeof SzukajRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/huby/$slug': typeof HubySlugRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/o-serwisie'
     | '/polityka-prywatnosci'
+    | '/robotaxi-tracker'
     | '/szukaj'
     | '/blog/$slug'
     | '/huby/$slug'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/o-serwisie'
     | '/polityka-prywatnosci'
+    | '/robotaxi-tracker'
     | '/szukaj'
     | '/blog/$slug'
     | '/huby/$slug'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/o-serwisie'
     | '/polityka-prywatnosci'
+    | '/robotaxi-tracker'
     | '/szukaj'
     | '/blog/$slug'
     | '/huby/$slug'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OSerwisieRoute: typeof OSerwisieRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  RobotaxiTrackerRoute: typeof RobotaxiTrackerRoute
   SzukajRoute: typeof SzukajRoute
   BlogSlugRoute: typeof BlogSlugRoute
   HubySlugRoute: typeof HubySlugRoute
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/polityka-prywatnosci'
       fullPath: '/polityka-prywatnosci'
       preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robotaxi-tracker': {
+      id: '/robotaxi-tracker'
+      path: '/robotaxi-tracker'
+      fullPath: '/robotaxi-tracker'
+      preLoaderRoute: typeof RobotaxiTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/szukaj': {
@@ -361,6 +381,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OSerwisieRoute: OSerwisieRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  RobotaxiTrackerRoute: RobotaxiTrackerRoute,
   SzukajRoute: SzukajRoute,
   BlogSlugRoute: BlogSlugRoute,
   HubySlugRoute: HubySlugRoute,

@@ -32,7 +32,7 @@ export const postsDl: Post[] = [
       },
       {
         type: "p",
-        text: "W dniu wyników Tesla opublikowała też [raport bezpieczeństwa Robotaxi](https://x.com/robotaxi/status/2112988112330924269). Według @robotaxi flota nikogo nie zraniła, w żadnym aucie nie otworzyła się poduszka powietrzna i żaden pieszy ani rowerzysta nie został potrącony. Miasta, w których jeżdżą robotaxi Tesli, pokazuje nasz [FSD Tracker](https://muskonomia.pl/fsd-tracker).",
+        text: "W dniu wyników Tesla opublikowała też [raport bezpieczeństwa Robotaxi](https://x.com/robotaxi/status/2112988112330924269). Według @robotaxi flota nikogo nie zraniła, w żadnym aucie nie otworzyła się poduszka powietrzna i żaden pieszy ani rowerzysta nie został potrącony. Miasta, w których jeżdżą robotaxi Tesli, pokazuje nasz [Robotaxi Tracker](https://muskonomia.pl/robotaxi-tracker).",
       },
       {
         type: "img",

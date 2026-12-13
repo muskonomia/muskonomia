@@ -24,7 +24,7 @@ export const postsRsa: Post[] = [
       },
       {
         type: "p",
-        text: "Na stronie [tesla.com/robotaxi](https://www.tesla.com/robotaxi) San Antonio jest już na liście miast z jazdami obok Austin, Dallas, Fort Worth, Houston, Miami, Orlando i Tampa. Firma zapowiada kolejne miasta. Żywy licznik na [trackerze FSD](https://muskonomia.pl/fsd-tracker) pokazuje około 7,7 mln km autonomicznych. San Antonio figuruje tam od 9 listopada 2026, bez osobnego przebiegu, podobnie jak wcześniej Fort Worth.",
+        text: "Na stronie [tesla.com/robotaxi](https://www.tesla.com/robotaxi) San Antonio jest już na liście miast z jazdami obok Austin, Dallas, Fort Worth, Houston, Miami, Orlando i Tampa. Firma zapowiada kolejne miasta. Żywy licznik na [Robotaxi Trackerze](https://muskonomia.pl/robotaxi-tracker) pokazuje około 7,7 mln km autonomicznych. San Antonio figuruje tam od 9 listopada 2026, bez osobnego przebiegu, podobnie jak wcześniej Fort Worth.",
       },
       {
         type: "img",
@@ -50,7 +50,7 @@ export const postsRsa: Post[] = [
       },
       {
         type: "p",
-        text: "Aktualny stan miast i licznik przebiegu są na [trackerze FSD](https://muskonomia.pl/fsd-tracker).",
+        text: "Aktualny stan miast i licznik przebiegu są na [Robotaxi Trackerze](https://muskonomia.pl/robotaxi-tracker).",
       },
     ],
   },

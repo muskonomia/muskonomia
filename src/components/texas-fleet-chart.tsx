@@ -203,7 +203,6 @@ export function TexasFleetChart({ fleet }: { fleet: TexasTeslaFleet | null }) {
         {headline}
       </h2>
       <p className="mt-2 text-[15px] text-muted sm:text-base">{sub}</p>
-      <p className="mt-1.5 text-[15px] sm:text-base">Cybercab to {share}% floty Tesli w Teksasie</p>
 
       <div className="mt-[18px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -220,32 +219,37 @@ export function TexasFleetChart({ fleet }: { fleet: TexasTeslaFleet | null }) {
         <StepChart points={fleet.points} />
       </div>
 
-      <div className="mt-1.5 grid grid-cols-1 border-[var(--fleet-rule)] sm:grid-cols-3 sm:border-t">
-        <p className="flex items-baseline justify-between gap-3 border-t border-[var(--fleet-rule)] py-2.5 sm:block sm:border-t-0 sm:py-3 sm:pb-1 sm:pr-3.5">
-          <b className="block font-display text-[28px] font-semibold leading-none tabular-nums sm:text-[32px]">
-            +{formatMiles(fleet.latestBatch)}
-          </b>
-          <span className="block text-right text-[13px] text-muted sm:mt-1 sm:text-left">
-            ostatnia partia · {shortDay(fleet.latestBatchDate)}
-          </span>
-        </p>
-        <p className="flex items-baseline justify-between gap-3 border-t border-[var(--fleet-rule)] py-2.5 sm:block sm:border-l sm:border-t-0 sm:py-3 sm:pb-1 sm:pl-4 sm:pr-3.5">
-          <b className="block font-display text-[28px] font-semibold leading-none tabular-nums sm:text-[32px]">
-            +{formatMiles(fleet.last7)}
-          </b>
-          <span className="block text-right text-[13px] text-muted sm:mt-1 sm:text-left">Cybercab przez 7 dni</span>
-        </p>
-        <p className="flex items-baseline justify-between gap-3 border-t border-[var(--fleet-rule)] py-2.5 sm:block sm:border-l sm:border-t-0 sm:py-3 sm:pb-1 sm:pl-4">
-          <b className="block font-display text-[28px] font-semibold leading-none tabular-nums sm:text-[32px]">
-            {formatMiles(fleet.modelY)}
-          </b>
-          <span className="block text-right text-[13px] text-muted sm:mt-1 sm:text-left">Model Y</span>
-        </p>
+      <div className="mt-1.5 border-t border-[var(--fleet-rule)] py-3">
+        {fleet.latestBatch === fleet.last7 ? (
+          <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <b className="font-display text-[32px] font-semibold leading-none tabular-nums text-[var(--fleet-cyber)]">
+              +{formatMiles(fleet.latestBatch)}
+            </b>
+            <span className="text-[14px] text-muted">
+              Cybercabów w ostatniej partii z {shortDay(fleet.latestBatchDate)}, to też cały przyrost z 7 dni
+            </span>
+          </p>
+        ) : (
+          <p className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <span className="flex items-baseline gap-3">
+              <b className="font-display text-[32px] font-semibold leading-none tabular-nums text-[var(--fleet-cyber)]">
+                +{formatMiles(fleet.latestBatch)}
+              </b>
+              <span className="text-[14px] text-muted">ostatnia partia, {shortDay(fleet.latestBatchDate)}</span>
+            </span>
+            <span className="flex items-baseline gap-3">
+              <b className="font-display text-[32px] font-semibold leading-none tabular-nums text-[var(--fleet-cyber)]">
+                +{formatMiles(fleet.last7)}
+              </b>
+              <span className="text-[14px] text-muted">Cybercabów przez 7 dni</span>
+            </span>
+          </p>
+        )}
       </div>
 
       <p className="mt-3.5 text-[12.5px] leading-[1.45] text-muted">
         Źródło: publiczny rejestr TxDMV, odczyt robotaxitracker.com
-        {fleet.asOf ? " · stan " + registryStamp(fleet.asOf) : ""}. Wpis w rejestrze, nie liczba aut na ulicy.
+        {fleet.asOf ? " · stan " + registryStamp(fleet.asOf) : ""}.
       </p>
     </section>
   );

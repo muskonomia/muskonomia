@@ -34,7 +34,7 @@ export const postsTcc: Post[] = [
       { type: "x", id: "2121402297238364257", handle: "SawyerMerritt" },
       {
         type: "p",
-        text: "Właściciel sam płaci ubezpieczenie, rejestrację, ładowanie, parkowanie i sprzątanie, wynika to z regulaminu, który podsumował [TeslaNorth](https://teslanorth.com/2026/11/13/tesla-cybercab-autonomy-subscription-terms/). Abonament nie obejmuje ubezpieczenia AC, wbrew niektórym wpisom na X. Zakazane jest użycie w Tesla Robotaxi, Uberze czy innych przewozach, dostawach i wynajmie bez pisemnej zgody Tesli. Auto działa tylko w strefach Robotaxi wyznaczonych przez firmę, a Tesla może je zmieniać. Aktualny stan miast z jazdami jest na [trackerze FSD](https://muskonomia.pl/fsd-tracker). Abonament jest miesięczny, bez proporcjonalnych zwrotów, a przy zmianie ceny obowiązuje miesiąc wypowiedzenia.",
+        text: "Właściciel sam płaci ubezpieczenie, rejestrację, ładowanie, parkowanie i sprzątanie, wynika to z regulaminu, który podsumował [TeslaNorth](https://teslanorth.com/2026/11/13/tesla-cybercab-autonomy-subscription-terms/). Abonament nie obejmuje ubezpieczenia AC, wbrew niektórym wpisom na X. Zakazane jest użycie w Tesla Robotaxi, Uberze czy innych przewozach, dostawach i wynajmie bez pisemnej zgody Tesli. Auto działa tylko w strefach Robotaxi wyznaczonych przez firmę, a Tesla może je zmieniać. Aktualny stan miast z jazdami jest na [Robotaxi Trackerze](https://muskonomia.pl/robotaxi-tracker). Abonament jest miesięczny, bez proporcjonalnych zwrotów, a przy zmianie ceny obowiązuje miesiąc wypowiedzenia.",
       },
       {
         type: "p",

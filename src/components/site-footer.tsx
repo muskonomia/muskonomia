@@ -18,6 +18,12 @@ export function SiteFooter() {
           <Link to="/polityka-prywatnosci" className="hover:text-fg">
             Polityka prywatności
           </Link>
+          <Link to="/fsd-tracker" className="hover:text-fg">
+            FSD Tracker
+          </Link>
+          <Link to="/robotaxi-tracker" className="hover:text-fg">
+            Robotaxi Tracker
+          </Link>
           <Link to="/huby" className="hover:text-fg">
             Huby
           </Link>

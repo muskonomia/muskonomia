@@ -51,7 +51,7 @@ export const postsCc300: Post[] = [
       },
       {
         type: "p",
-        text: "Szef działu AI w Tesli Ashok Elluswamy [przypomniał](https://x.com/aelluswamy/status/2108986941127696515) rocznicę: „Dwa lata po pokazie Cybercaba We, Robot 10 października taksówki są już wszędzie w Austin. Wkrótce Dallas”. Terminu startu w Dallas nie podał. Robotaxi Tesli w poszczególnych miastach liczy na bieżąco [FSD Tracker](https://muskonomia.pl/fsd-tracker) na muskonomia.pl.",
+        text: "Szef działu AI w Tesli Ashok Elluswamy [przypomniał](https://x.com/aelluswamy/status/2108986941127696515) rocznicę: „Dwa lata po pokazie Cybercaba We, Robot 10 października taksówki są już wszędzie w Austin. Wkrótce Dallas”. Terminu startu w Dallas nie podał. Robotaxi Tesli w poszczególnych miastach liczy na bieżąco [Robotaxi Tracker](https://muskonomia.pl/robotaxi-tracker) na muskonomia.pl.",
       },
       {
         type: "img",

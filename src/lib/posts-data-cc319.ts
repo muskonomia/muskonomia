@@ -17,7 +17,7 @@ export const postsCc319: Post[] = [
     body: [
       {
         type: "p",
-        text: "Na liście aut, którymi Tesla może prowadzić w Teksasie komercyjne przewozy autonomiczne, jest już 319 Cybercabów i 420 Modeli Y, a robotaxi Tesli w poszczególnych miastach na bieżąco liczy [FSD Tracker na muskonomia.pl](https://muskonomia.pl/fsd-tracker). Tydzień wcześniej Cybercabów było 169. Tak wynika z danych stanowego urzędu komunikacji TxDMV, które zbiera serwis [Texas AV Tracker](https://texasavtracker.com/tesla). Tesla tych liczb nie skomentowała.",
+        text: "Na liście aut, którymi Tesla może prowadzić w Teksasie komercyjne przewozy autonomiczne, jest już 319 Cybercabów i 420 Modeli Y, a robotaxi Tesli w poszczególnych miastach na bieżąco liczy [Robotaxi Tracker na muskonomia.pl](https://muskonomia.pl/robotaxi-tracker). Tydzień wcześniej Cybercabów było 169. Tak wynika z danych stanowego urzędu komunikacji TxDMV, które zbiera serwis [Texas AV Tracker](https://texasavtracker.com/tesla). Tesla tych liczb nie skomentowała.",
       },
       { type: "x", id: "2108364955565043929", handle: "RtaxiTracker" },
       {

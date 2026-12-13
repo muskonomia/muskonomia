@@ -28,6 +28,10 @@ export function SiteHeader() {
             <Link to="/fsd-tracker" className="whitespace-nowrap hover:text-fg">
               FSD Tracker
             </Link>
+            <Link to="/robotaxi-tracker" className="whitespace-nowrap hover:text-fg">
+              <span className="sm:hidden">Robotaxi</span>
+              <span className="hidden sm:inline">Robotaxi Tracker</span>
+            </Link>
             <Link to="/o-serwisie" className="hidden hover:text-fg sm:inline">
               O serwisie
             </Link>

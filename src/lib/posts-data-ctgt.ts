@@ -45,7 +45,7 @@ export const postsCtgt: Post[] = [
       { type: "h2", text: "Cybercab już jeździ" },
       {
         type: "p",
-        text: "Cybercab z kolei jest już na ulicach. Tesla zaczęła dawać płatne przejazdy tym robotaxi w Austin 3 września. Do końca trzeciego kwartału usługa Robotaxi miała ok. 3,2 mln km przejechanych bez nadzoru, a skumulowany przebieg w tym trybie urósł ośmiokrotnie kwartał do kwartału. W tej samej aktualizacji firma podała, że produkcja Cybercaba ruszyła na linii w Teksasie. Postępy floty śledzimy w [FSD Trackerze](https://muskonomia.pl/fsd-tracker).",
+        text: "Cybercab z kolei jest już na ulicach. Tesla zaczęła dawać płatne przejazdy tym robotaxi w Austin 3 września. Do końca trzeciego kwartału usługa Robotaxi miała ok. 3,2 mln km przejechanych bez nadzoru, a skumulowany przebieg w tym trybie urósł ośmiokrotnie kwartał do kwartału. W tej samej aktualizacji firma podała, że produkcja Cybercaba ruszyła na linii w Teksasie. Postępy floty śledzimy w [Robotaxi Trackerze](https://muskonomia.pl/robotaxi-tracker).",
       },
       {
         type: "p",

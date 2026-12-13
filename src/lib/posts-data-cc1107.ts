@@ -33,7 +33,7 @@ export const postsCc1107: Post[] = [
       },
       {
         type: "p",
-        text: "Kursy Cybercaba z pasażerami są potwierdzone w Austin, od września, oraz w Dallas, drugim mieście, od 19 listopada. Tego dnia start ogłosiły [Tesla](https://x.com/Tesla/status/2123507319040528546) i konto [Robotaxi](https://x.com/robotaxi/status/2123458263522107564). 25 listopada [to samo konto](https://x.com/robotaxi/status/2125657961242726732) poinformowało o poszerzeniu strefy w Dallas: „Więcej aut, niższe stawki.” (tłumaczenie redakcji). Rejestr stanowy nie mówi, ile z 285 nowych aut trafia do Dallas, a ile do Austin. Bieżący stan teksaskiego rejestru i zestawienie robotaxi Tesli według miast widać na stronie [FSD Tracker](https://muskonomia.pl/fsd-tracker).",
+        text: "Kursy Cybercaba z pasażerami są potwierdzone w Austin, od września, oraz w Dallas, drugim mieście, od 19 listopada. Tego dnia start ogłosiły [Tesla](https://x.com/Tesla/status/2123507319040528546) i konto [Robotaxi](https://x.com/robotaxi/status/2123458263522107564). 25 listopada [to samo konto](https://x.com/robotaxi/status/2125657961242726732) poinformowało o poszerzeniu strefy w Dallas: „Więcej aut, niższe stawki.” (tłumaczenie redakcji). Rejestr stanowy nie mówi, ile z 285 nowych aut trafia do Dallas, a ile do Austin. Bieżący stan teksaskiego rejestru i zestawienie robotaxi Tesli według miast widać na stronie [Robotaxi Tracker](https://muskonomia.pl/robotaxi-tracker).",
       },
       {
         type: "p",
@@ -45,7 +45,7 @@ export const postsCc1107: Post[] = [
         items: [
           "[TxDMV, program pojazdów autonomicznych](https://www.txdmv.gov/AVprogram)",
           "[Texas AV Tracker, flota Tesli](https://texasavtracker.com/tesla)",
-          "[FSD Tracker, rejestr robotaxi i miasta](https://muskonomia.pl/fsd-tracker)",
+          "[Robotaxi Tracker, rejestr i miasta](https://muskonomia.pl/robotaxi-tracker)",
           "[W Teksasie zarejestrowano kolejne 150 Cybercabów](https://muskonomia.pl/blog/tesla-319-cybercabow-w-rejestrze-teksasu)",
         ],
       },

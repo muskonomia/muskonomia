@@ -29,6 +29,7 @@ export function sitemapXml() {
     { path: "/o-serwisie", changefreq: "monthly", priority: "0.5", lastmod: today },
     { path: "/polityka-prywatnosci", changefreq: "yearly", priority: "0.3", lastmod: "2026-11-19" },
     { path: "/fsd-tracker", changefreq: "daily", priority: "0.6", lastmod: today },
+    { path: "/robotaxi-tracker", changefreq: "daily", priority: "0.6", lastmod: today },
     { path: "/archiwum", changefreq: "weekly", priority: "0.5", lastmod: latestPost },
   ];
 
