@@ -40,8 +40,33 @@ function FsdTrackerPage() {
         <div className="mt-1.5">
           <h1 className="font-display text-[2.4rem] font-semibold tracking-tight sm:text-[3rem]">FSD Tracker</h1>
           <p className="mt-3 max-w-2xl text-muted">
-            Rejestr robotaxi w Teksasie. Liczby biorą się z publicznego spisu TxDMV i odświeżają się same.
+            Robotaxi w miastach całych Stanów, rejestr robotaxi w Teksasie i na Florydzie oraz mile przejechane na FSD.
           </p>
+        </div>
+        {fleet.ok ? (
+          <div className="mt-8 grid gap-12 lg:grid-cols-2">
+            <CityBars
+              title="Bez kierowcy"
+              note={`Miasta, w których robotaxi jeździ unsupervised. Odczyt robotaxitracker.com: ${warsawStamp(fleet.asOfMs)}.`}
+              rows={unsupervised}
+            />
+            <CityBars
+              title="Z kierowcą"
+              note={`Miasta, w których robotaxi jedzie supervised, z człowiekiem na pokładzie. Odczyt robotaxitracker.com: ${warsawStamp(fleet.asOfMs)}.`}
+              rows={supervised}
+            />
+          </div>
+        ) : (
+          <p className="mt-8 text-sm text-muted">Wykresy miast chwilowo niedostępne.</p>
+        )}
+        <div className="mt-8">
+          <UnsupervisedCard
+            count={fleet.ok ? fleet.teslaUnsupervised : null}
+            modelY={fleet.ok ? fleet.teslaModelYUnsupervised : null}
+            cybercab={fleet.ok ? fleet.teslaCybercabUnsupervised : null}
+            registry={fleet.teslaTexas}
+            asOfMs={fleet.asOfMs}
+          />
         </div>
         <TexasFleetChart fleet={fleet.teslaTexas} />
         <RegistryTable registry={fleet.registry} />
@@ -62,32 +87,7 @@ function FsdTrackerPage() {
           </div>
           <FsdCounterView counter={counter} part="stats" />
         </div>
-        <div className="mt-8">
-          <UnsupervisedCard
-            count={fleet.ok ? fleet.teslaUnsupervised : null}
-            modelY={fleet.ok ? fleet.teslaModelYUnsupervised : null}
-            cybercab={fleet.ok ? fleet.teslaCybercabUnsupervised : null}
-            registry={fleet.teslaTexas}
-            asOfMs={fleet.asOfMs}
-          />
-        </div>
         <RobotaxiMiles />
-        {fleet.ok ? (
-          <div className="mt-14 grid gap-12 lg:grid-cols-2">
-            <CityBars
-              title="Bez kierowcy"
-              note={`Miasta, w których robotaxi jeździ unsupervised. Odczyt robotaxitracker.com: ${warsawStamp(fleet.asOfMs)}.`}
-              rows={unsupervised}
-            />
-            <CityBars
-              title="Z kierowcą"
-              note={`Miasta, w których robotaxi jedzie supervised, z człowiekiem na pokładzie. Odczyt robotaxitracker.com: ${warsawStamp(fleet.asOfMs)}.`}
-              rows={supervised}
-            />
-          </div>
-        ) : (
-          <p className="mt-14 text-sm text-muted">Wykresy miast chwilowo niedostępne.</p>
-        )}
         <p className="mt-8 max-w-2xl text-sm text-muted">
           Licznik nie czyta każdego auta w tej sekundzie. Tesla bierze stan floty z jednego momentu i dokłada mile w
           stałym tempie. Sama pisze, że przyrost to średnie tempo floty i że liczba może nie obejmować wzrostu floty
