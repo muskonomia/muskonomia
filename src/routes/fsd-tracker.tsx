@@ -206,7 +206,7 @@ const CITY_STATE: Record<string, string> = {
 
 type OgolnyRow = {
   state: string;
-  kind: "rejestr" | "w służbie";
+  kind: "rejestr" | "potwierdzone";
   cybercab: number | null;
   modelY: number | null;
   waymo: number | null;
@@ -266,7 +266,7 @@ function OgolnyRegistry({
     total: FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY,
   });
 
-  // Auta w służbie według miast (robotaxitracker.com), zsumowane do stanów.
+  // Auta potwierdzone według miast (robotaxitracker.com), zsumowane do stanów.
   const byState = new Map<string, { cybercab: number; modelY: number; waymo: number; zoox: number; other: number }>();
   for (const city of cities) {
     const state = CITY_STATE[city.city] ?? "Bez przypisanego stanu";
@@ -283,7 +283,7 @@ function OgolnyRegistry({
   const service = [...byState.entries()]
     .map(([state, b]) => ({
       state,
-      kind: "w służbie" as const,
+      kind: "potwierdzone" as const,
       cybercab: b.cybercab,
       modelY: b.modelY,
       waymo: b.waymo,
@@ -318,8 +318,7 @@ function OgolnyRegistry({
         <p className="mt-2 max-w-3xl text-sm text-muted">
           Auta robotaxi według stanów i firm. Wiersze „rejestr” to wpisy w rejestrach stanowych: Teksas z publicznego
           rejestru TxDMV{registry?.generatedAt ? " (stan " + registryWhen(registry.generatedAt) + ")" : ""}, Floryda z
-          danych Florida DHSMV z {FLORIDA_REGISTRY.asOf} (tylko Tesla, bez automatycznego odświeżania). Wiersze „w
-          służbie” to auta widziane w ruchu, zsumowane z miast robotaxitracker.com
+          danych Florida DHSMV z {FLORIDA_REGISTRY.asOf} (tylko Tesla, bez automatycznego odświeżania). Wiersze „potwierdzone” to auta potwierdzone w ruchu, zsumowane z miast robotaxitracker.com
           {asOfMs ? " (odczyt " + warsawStamp(asOfMs) + ")" : ""}. To dwa różne rodzaje liczb, więc nie sumujemy ich razem.
           Kreska oznacza, że dane tego nie podają.
         </p>
@@ -378,8 +377,8 @@ function OgolnyRegistry({
             </tr>
             {service.length ? (
               <tr className="border-t border-border/70 font-semibold">
-                <td className="px-6 py-3">Razem w służbie</td>
-                <td className="px-3 py-3 font-normal text-muted">w służbie</td>
+                <td className="px-6 py-3">Razem potwierdzone</td>
+                <td className="px-3 py-3 font-normal text-muted">potwierdzone</td>
                 {cols.map((col) => (
                   <td key={col.key} className="px-3 py-3 text-right tabular-nums">
                     {formatMiles(sum(service, col.key))}
@@ -435,7 +434,7 @@ function OgolnyRegistry({
           <li className="rounded-xl border border-border px-4 py-3">
             <div className="flex items-baseline justify-between gap-3 font-semibold">
               <span>
-                Razem w służbie <span className="font-normal text-muted">· w służbie</span>
+                Razem potwierdzone <span className="font-normal text-muted">· potwierdzone</span>
               </span>
               <span className="tabular-nums">{formatMiles(serviceTotal)}</span>
             </div>
