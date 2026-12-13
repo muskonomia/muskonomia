@@ -13,6 +13,7 @@ export const postsFsd2m: Post[] = [
     img: "/img/fsd-2mln-okladka-kabina-1600x900.jpg",
     credit:
       "Kabina Tesli podczas jazdy z włączonym Autopilotem na autostradzie I-80 w pobliżu Lake Tahoe, kwiecień 2022 r. Fot. Natecation / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tesla_Autopilot_engaged_on_I-80_near_Lake_Tahoe.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl)",
+    xPostId: "2132054347169120319",
     body: [
       { type: "p", text: "Na koniec trzeciego kwartału Tesla miała 1,74 mln aktywnych subskrypcji FSD, o 67 procent więcej niż rok wcześniej. Do 2 mln brakuje 260 tysięcy, czyli dokładnie tyle, ile przybyło netto w samym trzecim kwartale." },
       { type: "p", text: "W [raporcie za trzeci kwartał 2026 roku](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf) Tesla podała stany z ostatnich pięciu kwartałów: 1,04 mln w Q3 2025, 1,10 mln w Q4 2025, 1,28 mln w Q1 2026, 1,48 mln w Q2 2026 i 1,74 mln w Q3 2026. Wskaźnik Active FSD Subscriptions obejmuje zarówno jednorazowy zakup FSD na własność, jak i abonament miesięczny. Nie liczy darmowych okresów próbnych." },
