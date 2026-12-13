@@ -70,7 +70,7 @@ function FsdTrackerPage() {
         </div>
         <TexasFleetChart fleet={fleet.teslaTexas} />
         <RegistryTable registry={fleet.registry} />
-        <FloridaRegistry texas={fleet.teslaTexas} />
+        <OgolnyRegistry texas={fleet.teslaTexas} registry={fleet.registry} cities={fleet.cities} asOfMs={fleet.asOfMs} />
         <div className="mt-16 grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.7fr)]">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight">Mile na FSD</h2>
@@ -184,70 +184,281 @@ function RegistryTable({ registry }: { registry: TexasRegistry | null }) {
   );
 }
 
-function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
-  const texasCybercab = live?.cybercab ?? 1_561;
-  const texasModelY = live?.modelY ?? 734;
-  const florida = FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY;
-  const texas = texasCybercab + texasModelY;
-  const rows = [
-    { state: "Teksas", cybercab: texasCybercab, modelY: texasModelY, total: texas },
-    { state: "Floryda", cybercab: FLORIDA_REGISTRY.cybercab, modelY: FLORIDA_REGISTRY.modelY, total: florida },
+const CITY_STATE: Record<string, string> = {
+  Austin: "Teksas",
+  Dallas: "Teksas",
+  Houston: "Teksas",
+  "San Antonio": "Teksas",
+  "Fort Worth": "Teksas",
+  Miami: "Floryda",
+  Orlando: "Floryda",
+  Tampa: "Floryda",
+  "Bay Area": "Kalifornia",
+  "Los Angeles": "Kalifornia",
+  "San Diego": "Kalifornia",
+  "San Francisco": "Kalifornia",
+  "Las Vegas": "Nevada",
+  Phoenix: "Arizona",
+  Atlanta: "Georgia",
+  Nashville: "Tennessee",
+  Denver: "Kolorado",
+};
+
+type OgolnyRow = {
+  state: string;
+  kind: "rejestr" | "w służbie";
+  cybercab: number | null;
+  modelY: number | null;
+  waymo: number | null;
+  zoox: number | null;
+  other: number | null;
+  total: number;
+};
+
+function OgolnyRegistry({
+  texas,
+  registry,
+  cities,
+  asOfMs,
+}: {
+  texas: TexasTeslaFleet | null;
+  registry: TexasRegistry | null;
+  cities: RobotaxiCityBar[];
+  asOfMs: number;
+}) {
+  const rows: OgolnyRow[] = [];
+
+  // Rejestry stanowe: Teksas (TxDMV, na żywo) i Floryda (Florida DHSMV, dane z wniosku).
+  const txRows = registry?.rows ?? [];
+  const txTesla = texas
+    ? { cybercab: texas.cybercab, modelY: texas.modelY }
+    : txRows.some((row) => row.provider === "Tesla")
+      ? {
+          cybercab: txRows.filter((row) => row.provider === "Tesla" && row.model === "Cybercab").reduce((s, r) => s + r.count, 0),
+          modelY: txRows.filter((row) => row.provider === "Tesla" && row.model !== "Cybercab").reduce((s, r) => s + r.count, 0),
+        }
+      : null;
+  if (txTesla || txRows.length) {
+    const sumOf = (provider: string) => txRows.filter((row) => row.provider === provider).reduce((s, r) => s + r.count, 0);
+    const known = txRows.length > 0;
+    const other = txRows
+      .filter((row) => !["Tesla", "Waymo", "Zoox"].includes(row.provider))
+      .reduce((s, r) => s + r.count, 0);
+    rows.push({
+      state: "Teksas",
+      kind: "rejestr",
+      cybercab: txTesla ? txTesla.cybercab : null,
+      modelY: txTesla ? txTesla.modelY : null,
+      waymo: known ? sumOf("Waymo") : null,
+      zoox: known ? sumOf("Zoox") : null,
+      other: known ? other : null,
+      total: known ? txRows.reduce((s, r) => s + r.count, 0) : (txTesla ? txTesla.cybercab + txTesla.modelY : 0),
+    });
+  }
+  rows.push({
+    state: "Floryda",
+    kind: "rejestr",
+    cybercab: FLORIDA_REGISTRY.cybercab,
+    modelY: FLORIDA_REGISTRY.modelY,
+    waymo: null,
+    zoox: null,
+    other: null,
+    total: FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY,
+  });
+
+  // Auta w służbie według miast (robotaxitracker.com), zsumowane do stanów.
+  const byState = new Map<string, { cybercab: number; modelY: number; waymo: number; zoox: number; other: number }>();
+  for (const city of cities) {
+    const state = CITY_STATE[city.city] ?? "Bez przypisanego stanu";
+    const bucket = byState.get(state) ?? { cybercab: 0, modelY: 0, waymo: 0, zoox: 0, other: 0 };
+    if (city.provider === "Tesla") {
+      const cybercab = Math.min(city.cybercab ?? 0, city.inService);
+      bucket.cybercab += cybercab;
+      bucket.modelY += city.inService - cybercab;
+    } else if (city.provider === "Waymo") bucket.waymo += city.inService;
+    else if (city.provider === "Zoox") bucket.zoox += city.inService;
+    else bucket.other += city.inService;
+    byState.set(state, bucket);
+  }
+  const service = [...byState.entries()]
+    .map(([state, b]) => ({
+      state,
+      kind: "w służbie" as const,
+      cybercab: b.cybercab,
+      modelY: b.modelY,
+      waymo: b.waymo,
+      zoox: b.zoox,
+      other: b.other,
+      total: b.cybercab + b.modelY + b.waymo + b.zoox + b.other,
+    }))
+    .sort((a, b) => b.total - a.total || a.state.localeCompare(b.state, "pl"));
+  rows.push(...service);
+
+  const sum = (list: OgolnyRow[], key: "cybercab" | "modelY" | "waymo" | "zoox" | "other") =>
+    list.reduce((s, row) => s + (row[key] ?? 0), 0);
+  const registerRows = rows.filter((row) => row.kind === "rejestr");
+  const registerTotal = registerRows.reduce((s, row) => s + row.total, 0);
+  const serviceTotal = service.reduce((s, row) => s + row.total, 0);
+  const others = txRows.filter((row) => !["Tesla", "Waymo", "Zoox"].includes(row.provider));
+  const otherNames = [...new Set(others.map((row) => row.provider))];
+
+  const cell = (value: number | null) => (value === null ? "—" : formatMiles(value));
+  const cols: { key: "cybercab" | "modelY" | "waymo" | "zoox" | "other"; label: string; cls: string }[] = [
+    { key: "cybercab", label: "Cybercab", cls: "text-[var(--fleet-cyber)]" },
+    { key: "modelY", label: "Model Y", cls: "text-[var(--fleet-model)]" },
+    { key: "waymo", label: "Waymo", cls: "text-sky-400" },
+    { key: "zoox", label: "Zoox", cls: "text-fg" },
+    { key: "other", label: otherNames.length ? "Inni (" + otherNames.join(", ") + ")" : "Inni", cls: "text-fg" },
   ];
+
   return (
     <section className="mt-8 overflow-hidden rounded-2xl border border-border bg-bg/75 backdrop-blur-sm">
-      <div className="px-6 pt-5">
-        <h2 className="font-display text-3xl font-semibold tracking-tight">Rejestr Florydy i suma obu stanów</h2>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          Auta Tesli wpisane do rejestru Florydy, według danych Florida DHSMV z wniosku o dostęp do informacji
-          publicznej z {FLORIDA_REGISTRY.asOf}. W przeciwieństwie do rejestru
-          TxDMV te liczby nie odświeżają się same. Na 12 grudnia robotaxitracker.com nadal podaje dla Florydy 589 aut,
-          więc nowszego odczytu nie ma. Zestawienie podał{" "}
-          <a
-            href="https://x.com/SawyerMerritt/status/2131072935544623383"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-fg underline decoration-accent underline-offset-4"
-          >
-            Sawyer Merritt na X
-          </a>
-          .
+      <div className="px-5 pt-5 sm:px-6">
+        <h2 className="font-display text-3xl font-semibold tracking-tight">Rejestr ogólny</h2>
+        <p className="mt-2 max-w-3xl text-sm text-muted">
+          Auta robotaxi według stanów i firm. Wiersze „rejestr” to wpisy w rejestrach stanowych: Teksas z publicznego
+          rejestru TxDMV{registry?.generatedAt ? " (stan " + registryWhen(registry.generatedAt) + ")" : ""}, Floryda z
+          danych Florida DHSMV z {FLORIDA_REGISTRY.asOf} (tylko Tesla, bez automatycznego odświeżania). Wiersze „w
+          służbie” to auta widziane w ruchu, zsumowane z miast robotaxitracker.com
+          {asOfMs ? " (odczyt " + warsawStamp(asOfMs) + ")" : ""}. To dwa różne rodzaje liczb, więc nie sumujemy ich razem.
+          Kreska oznacza, że dane tego nie podają.
         </p>
+        <ul aria-label="Legenda kolorów" className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
+          <li className="flex items-center gap-2">
+            <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-[var(--fleet-cyber)]" /> Cybercab
+          </li>
+          <li className="flex items-center gap-2">
+            <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-[var(--fleet-model)]" /> Model Y
+          </li>
+          <li className="flex items-center gap-2">
+            <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-sky-400" /> Waymo
+          </li>
+          <li className="flex items-center gap-2">
+            <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-white" /> Zoox i inni
+          </li>
+        </ul>
       </div>
-      <table className="mt-4 w-full text-sm">
-        <thead>
-          <tr className="text-left text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-            <th className="px-6 py-2 font-semibold">Stan</th>
-            <th className="px-6 py-2 text-right font-semibold">Cybercab</th>
-            <th className="px-6 py-2 text-right font-semibold">Model Y</th>
-            <th className="px-6 py-2 text-right font-semibold">W rejestrze</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.state} className="border-t border-border/70">
-              <td className="px-6 py-2.5">{row.state}</td>
-              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.cybercab)}</td>
-              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.modelY)}</td>
-              <td className="px-6 py-2.5 text-right tabular-nums">{formatMiles(row.total)}</td>
+
+      <div className="mt-4 hidden overflow-x-auto md:block">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              <th className="px-6 py-2 font-semibold">Stan</th>
+              <th className="px-3 py-2 font-semibold">Dane</th>
+              {cols.map((col) => (
+                <th key={col.key} className={"px-3 py-2 text-right font-semibold " + col.cls}>
+                  {col.label}
+                </th>
+              ))}
+              <th className="px-6 py-2 text-right font-semibold">Razem</th>
             </tr>
-          ))}
-          <tr className="border-t border-border font-semibold">
-            <td className="px-6 py-3">Razem</td>
-            <td className="px-6 py-3 text-right tabular-nums">
-              {formatMiles(texasCybercab + FLORIDA_REGISTRY.cybercab)}
-            </td>
-            <td className="px-6 py-3 text-right tabular-nums">
-              {formatMiles(texasModelY + FLORIDA_REGISTRY.modelY)}
-            </td>
-            <td className="px-6 py-3 text-right tabular-nums">{formatMiles(texas + florida)}</td>
-          </tr>
-        </tbody>
-      </table>
-      <p className="px-6 py-4 text-sm text-muted">
-        Liczby z Teksasu w tej tabeli to bieżący stan rejestru TxDMV z tabeli powyżej. Wpis w rejestrze to pozwolenie
-        na przewozy, nie liczba aut na ulicy.
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.kind + "-" + row.state} className="border-t border-border/70">
+                <td className="px-6 py-2.5">{row.state}</td>
+                <td className="px-3 py-2.5 text-muted">{row.kind}</td>
+                {cols.map((col) => (
+                  <td key={col.key} className="px-3 py-2.5 text-right tabular-nums">
+                    {cell(row[col.key])}
+                  </td>
+                ))}
+                <td className="px-6 py-2.5 text-right font-semibold tabular-nums">{formatMiles(row.total)}</td>
+              </tr>
+            ))}
+            <tr className="border-t border-border font-semibold">
+              <td className="px-6 py-3">Razem rejestry</td>
+              <td className="px-3 py-3 font-normal text-muted">rejestr</td>
+              {cols.map((col) => (
+                <td key={col.key} className="px-3 py-3 text-right tabular-nums">
+                  {formatMiles(sum(registerRows, col.key))}
+                </td>
+              ))}
+              <td className="px-6 py-3 text-right tabular-nums">{formatMiles(registerTotal)}</td>
+            </tr>
+            {service.length ? (
+              <tr className="border-t border-border/70 font-semibold">
+                <td className="px-6 py-3">Razem w służbie</td>
+                <td className="px-3 py-3 font-normal text-muted">w służbie</td>
+                {cols.map((col) => (
+                  <td key={col.key} className="px-3 py-3 text-right tabular-nums">
+                    {formatMiles(sum(service, col.key))}
+                  </td>
+                ))}
+                <td className="px-6 py-3 text-right tabular-nums">{formatMiles(serviceTotal)}</td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </div>
+
+      <ul className="mt-4 space-y-3 px-5 md:hidden">
+        {rows.map((row) => (
+          <li key={row.kind + "-" + row.state} className="rounded-xl border border-border/70 px-4 py-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-semibold">
+                {row.state} <span className="font-normal text-muted">· {row.kind}</span>
+              </span>
+              <span className="font-semibold tabular-nums">{formatMiles(row.total)}</span>
+            </div>
+            <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+              {cols
+                .filter((col) => row[col.key] !== null && row[col.key] !== 0)
+                .map((col) => (
+                  <div key={col.key} className="flex items-baseline justify-between gap-2">
+                    <dt className={col.cls}>{col.label}</dt>
+                    <dd className="tabular-nums">{cell(row[col.key])}</dd>
+                  </div>
+                ))}
+            </dl>
+          </li>
+        ))}
+        <li className="rounded-xl border border-border px-4 py-3">
+          <div className="flex items-baseline justify-between gap-3 font-semibold">
+            <span>
+              Razem rejestry <span className="font-normal text-muted">· rejestr</span>
+            </span>
+            <span className="tabular-nums">{formatMiles(registerTotal)}</span>
+          </div>
+          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+            {cols
+              .filter((col) => sum(registerRows, col.key) > 0)
+              .map((col) => (
+                <div key={col.key} className="flex items-baseline justify-between gap-2">
+                  <dt className={col.cls}>{col.label}</dt>
+                  <dd className="tabular-nums">{formatMiles(sum(registerRows, col.key))}</dd>
+                </div>
+              ))}
+          </dl>
+        </li>
+        {service.length ? (
+          <li className="rounded-xl border border-border px-4 py-3">
+            <div className="flex items-baseline justify-between gap-3 font-semibold">
+              <span>
+                Razem w służbie <span className="font-normal text-muted">· w służbie</span>
+              </span>
+              <span className="tabular-nums">{formatMiles(serviceTotal)}</span>
+            </div>
+            <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+              {cols
+                .filter((col) => sum(service, col.key) > 0)
+                .map((col) => (
+                  <div key={col.key} className="flex items-baseline justify-between gap-2">
+                    <dt className={col.cls}>{col.label}</dt>
+                    <dd className="tabular-nums">{formatMiles(sum(service, col.key))}</dd>
+                  </div>
+                ))}
+            </dl>
+          </li>
+        ) : null}
+      </ul>
+
+      <p className="px-5 pt-4 text-sm text-muted sm:px-6">
+        Liczby z Teksasu w wierszu rejestru to bieżący stan rejestru TxDMV z tabeli powyżej. Wpis w rejestrze to
+        pozwolenie na przewozy, nie liczba aut na ulicy. W danych Florydy są tylko auta Tesli, dlatego pozostali
+        operatorzy mają tam kreskę.
       </p>
-      <p className="px-6 pb-4 text-sm text-muted">
+      <p className="px-5 pb-4 pt-3 text-sm text-muted sm:px-6">
         Miami: na imprezie startowej 10 grudnia Eric Earley z Tesli powiedział, że w aktywnej flocie jest około 200
         Cybercabów, a 11 grudnia miało dojść około 100 kolejnych, razem około 300 (relacja{" "}
         <a
@@ -259,7 +470,16 @@ function FloridaRegistry({ texas: live }: { texas: TexasTeslaFleet | null }) {
           Sawyera Merritta
         </a>
         ). Tesla nie opublikowała własnej liczby floty w Miami, a doniesienia o setce kolejnych aut nie są jeszcze
-        potwierdzone.
+        potwierdzone. Dane Florydy podał{" "}
+        <a
+          href="https://x.com/SawyerMerritt/status/2131072935544623383"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-fg underline decoration-accent underline-offset-4"
+        >
+          Sawyer Merritt na X
+        </a>
+        .
       </p>
     </section>
   );
