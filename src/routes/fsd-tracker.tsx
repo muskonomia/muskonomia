@@ -320,40 +320,94 @@ function CityBars({
   title,
   note,
   rows,
-  barClass,
 }: {
   title: string;
   note: string;
   rows: RobotaxiCityBar[];
-  barClass?: string;
 }) {
   const max = Math.max(...rows.map((row) => row.inService), 1);
+  const hasTesla = rows.some((row) => row.provider === "Tesla");
+  const hasWaymo = rows.some((row) => row.provider === "Waymo");
+  const hasOther = rows.some((row) => row.provider !== "Tesla" && row.provider !== "Waymo");
   return (
     <section>
       <h2 className="font-display text-3xl font-semibold tracking-tight">{title}</h2>
       <p className="mt-2 text-sm text-muted">{note}</p>
       {rows.length ? (
-        <ul className="mt-5 space-y-3">
-          {rows.map((row) => (
-            <li key={`${row.mode}-${row.provider}-${row.city}`}>
-              <div className="flex items-baseline justify-between gap-3 text-sm">
-                <span>
-                  {row.city} <span className="text-muted">{row.provider}</span>
-                  {row.cybercab ? (
-                    <span className="text-muted"> · {formatMiles(row.cybercab)} Cybercab</span>
-                  ) : null}
-                </span>
-                <span className="tabular-nums">{formatMiles(row.inService)}</span>
-              </div>
-              <div className="mt-1.5 h-2 rounded-full bg-white/10">
-                <div
-                  className={`h-2 rounded-full ${barClass ?? barColor(row.provider)}`}
-                  style={{ width: `${(row.inService / max) * 100}%` }}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul aria-label="Legenda kolorów" className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
+            {hasTesla ? (
+              <>
+                <li className="flex items-center gap-2">
+                  <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-[var(--fleet-cyber)]" /> Cybercab
+                </li>
+                <li className="flex items-center gap-2">
+                  <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-[var(--fleet-model)]" /> Model Y
+                </li>
+              </>
+            ) : null}
+            {hasWaymo ? (
+              <li className="flex items-center gap-2">
+                <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-sky-400" /> Waymo
+              </li>
+            ) : null}
+            {hasOther ? (
+              <li className="flex items-center gap-2">
+                <i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-white" /> inni operatorzy
+              </li>
+            ) : null}
+          </ul>
+          <ul className="mt-4 space-y-3">
+            {rows.map((row) => {
+              const tesla = row.provider === "Tesla";
+              const cybercab = tesla ? Math.min(row.cybercab ?? 0, row.inService) : 0;
+              const modelY = row.inService - cybercab;
+              const cyberPct = row.inService ? Math.round((cybercab / row.inService) * 100) : 0;
+              const modelPct = row.inService ? 100 - cyberPct : 0;
+              const split =
+                tesla && row.inService
+                  ? cybercab > 0
+                    ? formatMiles(cybercab) + " Cybercab (" + cyberPct + "%) · " + formatMiles(modelY) + " Model Y (" + modelPct + "%)"
+                    : formatMiles(modelY) + " Model Y (100%)"
+                  : null;
+              return (
+                <li key={row.mode + "-" + row.provider + "-" + row.city}>
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="min-w-0">
+                      {row.city} <span className="text-muted">{row.provider}</span>
+                      {split ? <span className="text-muted"> · {split}</span> : null}
+                    </span>
+                    <span className="tabular-nums">{formatMiles(row.inService)}</span>
+                  </div>
+                  <div className="mt-1.5 h-2 rounded-full bg-white/10">
+                    {tesla ? (
+                      <div
+                        className="flex h-2 overflow-hidden rounded-full"
+                        style={{ width: (row.inService / max) * 100 + "%" }}
+                        role="img"
+                        aria-label={
+                          row.city + " Tesla: " + formatMiles(row.inService) + " aut, " + (split ?? "")
+                        }
+                      >
+                        {cybercab > 0 ? (
+                          <div className="h-2 bg-[var(--fleet-cyber)]" style={{ width: (cybercab / row.inService) * 100 + "%" }} />
+                        ) : null}
+                        {modelY > 0 ? (
+                          <div className="h-2 bg-[var(--fleet-model)]" style={{ width: (modelY / row.inService) * 100 + "%" }} />
+                        ) : null}
+                      </div>
+                    ) : (
+                      <div
+                        className={"h-2 rounded-full " + barColor(row.provider)}
+                        style={{ width: (row.inService / max) * 100 + "%" }}
+                      />
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ) : (
         <p className="mt-4 text-sm text-muted">Brak miast w tym trybie.</p>
       )}
@@ -362,7 +416,6 @@ function CityBars({
 }
 
 function barColor(provider: string) {
-  if (provider === "Tesla") return "bg-accent";
   if (provider === "Waymo") return "bg-sky-400";
   return "bg-white";
 }
