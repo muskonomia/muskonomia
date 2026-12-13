@@ -32,18 +32,7 @@ function FsdTrackerPage() {
   const supervised = fleet.cities.filter((row) => row.mode === "supervised");
 
   return (
-    <div className="relative min-h-screen text-fg">
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
-        <img
-          src="/img/fsd-tracker-cybercab.jpg"
-          alt=""
-          width={1468}
-          height={1258}
-          fetchPriority="high"
-          className="h-full w-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-bg/65 via-bg/40 to-bg/80" />
-      </div>
+    <div className="fsd-page relative min-h-screen bg-bg text-fg">
       <div className="relative z-10">
       <SiteHeader />
       <main id="tresc" className="mx-auto max-w-6xl px-5 pb-24 pt-28">
@@ -410,7 +399,7 @@ const ROBOTAXI_MILES = {
   ],
 } as const;
 
-const CITY_BANDS = ["#6e5a34", "#8d7344", "#b08d52", "#c9aa72", "#ddc79a", "#f0e2c4"];
+const CITY_BANDS = ["#1E4A5F", "#23697A", "#2F8F94", "#4FBFB5", "#8EE3D0", "#CFF7EC"];
 
 function RobotaxiMiles() {
   const total = ROBOTAXI_MILES.cities.reduce((sum, row) => sum + row.miles, 0);

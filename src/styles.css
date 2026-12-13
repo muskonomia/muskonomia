@@ -62,3 +62,29 @@
     scroll-behavior: auto;
   }
 }
+
+/* /fsd-tracker: granatowa paleta wariantu A "Pojedynek". Tokeny tylko w obrębie wrappera strony. */
+.fsd-page {
+  --color-bg: #0b1b2b;
+  --color-surface: #12283c;
+  --color-fg: #f3f7fb;
+  --color-muted: #c9d7e6;
+  --color-accent: #5eead4;
+  --color-accent-dark: #2dd4bf;
+  --color-link: #5eead4;
+  --color-link-hover: #99f6e4;
+  --color-border: #2c4a66;
+  --color-overlay: #07131f;
+  --fleet-cyber: #5eead4;
+  --fleet-model: #f6c453;
+  --fleet-rule: #2c4a66;
+  color-scheme: dark;
+}
+.fsd-page .bg-bg\/75 {
+  background-color: var(--color-surface);
+}
+.fsd-page header a[aria-label^="muskonomia.pl"] {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px 8px 2px;
+}
