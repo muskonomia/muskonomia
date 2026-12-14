@@ -12,7 +12,7 @@ export const postsBsaInz: Post[] = [
     isoDate: "2026-12-14",
     img: "/img/okladka-boring-sa-1600x900.jpg",
     credit:
-      "Maszyna drążąca Boring Company wynurzająca się z ziemi. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Time_to_saddle_up_the_Sandworms_%E2%80%94_we%27ve_got_some_tunneling_to_do!_(51612902935).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl)",
+      "Maszyna drążąca Boring Company wynurzająca się z ziemi. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Time_to_saddle_up_the_Sandworms_%E2%80%94_we%27ve_got_some_tunneling_to_do!_%2851612902935%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl)",
     body: [
       {
         type: "p",
@@ -33,7 +33,7 @@ export const postsBsaInz: Post[] = [
         alt: "Stanowisko sterowania maszyną drążącą w centrum The Boring Company w Bastrop",
         contain: true,
         caption:
-          "Stanowisko sterowania maszyną drążącą w centrum w Bastrop, lipiec 2026 r. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Just_drove_something_Boring_%E2%9A%AB%EF%B8%8F_(55434314771).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl)",
+          "Stanowisko sterowania maszyną drążącą w centrum w Bastrop, lipiec 2026 r. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Just_drove_something_Boring_%E2%9A%AB%EF%B8%8F_%2855434314771%29.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl)",
       },
       {
         type: "p",
@@ -60,7 +60,7 @@ export const postsBsaInz: Post[] = [
         alt: "Maszyna drążąca Boring Company widziana od tyłu, z siłownikami i elementami obudowy",
         contain: true,
         caption:
-          "Maszyna drążąca Boring Company, 2019 r. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_new_TBM_at_The_Boring_Company_(48108809063).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl)",
+          "Maszyna drążąca Boring Company, 2019 r. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_new_TBM_at_The_Boring_Company_%2848108809063%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl)",
       },
       {
         type: "p",
