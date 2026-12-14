@@ -13,6 +13,7 @@ export const postsBsaInz: Post[] = [
     img: "/img/okladka-boring-sa-1600x900.jpg",
     credit:
       "Maszyna drążąca Boring Company wynurzająca się z ziemi. Fot. Steve Jurvetson / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Time_to_saddle_up_the_Sandworms_%E2%80%94_we%27ve_got_some_tunneling_to_do!_%2851612902935%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl)",
+    xPostId: "2132394015119061450",
     body: [
       {
         type: "p",
