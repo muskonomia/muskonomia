@@ -1,4 +1,5 @@
 import type { Post } from "./posts";
+import { postsLot16 } from "./posts-data-lot16";
 import { postsXmas } from "./posts-data-xmas";
 import { postsBsaInz } from "./posts-data-bsainz";
 import { postsFsd2m } from "./posts-data-fsd2m";
@@ -207,6 +208,7 @@ import { postsA } from "./posts-data-a";
 import { postsB } from "./posts-data-b";
 
 export const postsData: Post[] = [
+  ...postsLot16,
   ...postsXmas,
   ...postsBsaInz,
   ...postsFsd2m,
