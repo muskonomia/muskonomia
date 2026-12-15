@@ -12,6 +12,7 @@ export const postsTryg: Post[] = [
     isoDate: "2026-12-15",
     img: "/img/okladka-tryg-10-procent-znizki-tesla-assisted-driving-1600x900.jpg",
     credit: "Fot. Tesla",
+    xPostId: "2132807970853404871",
     body: [
       {
         type: "p",
