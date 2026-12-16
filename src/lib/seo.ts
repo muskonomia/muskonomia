@@ -7,6 +7,26 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "./site";
+import ogImageDims from "./og-image-dims.json";
+
+const IMAGE_DIMS = ogImageDims as unknown as Record<string, [number, number]>;
+
+/**
+ * Lokalne obrazki kart oddajemy przez /karta/, gdzie CDN nie zamienia ich na WebP.
+ * Zwraca ścieżkę pliku w public/ (do odczytu wymiarów) i adres dla meta.
+ */
+function cardImage(src: string) {
+  let path = src;
+  if (/^https?:\/\//i.test(src)) {
+    if (!src.startsWith(SITE_URL + "/")) return { path: undefined as string | undefined, url: src };
+    path = src.slice(SITE_URL.length);
+  }
+  if (!path.startsWith("/")) path = "/" + path;
+  const m = /^\/img\/([A-Za-z0-9._-]+\.(?:jpe?g|png))$/i.exec(path);
+  if (m) return { path, url: SITE_URL + "/karta/" + m[1] };
+  if (path === "/og.jpg") return { path, url: SITE_URL + "/karta/og.jpg" };
+  return { path, url: absoluteUrl(path) };
+}
 
 const DEFAULT_ROBOTS = "index,follow,max-image-preview:large";
 
@@ -84,7 +104,11 @@ export function pageHead(opts: {
   const title = documentTitle(opts.title);
   const description = opts.description ?? SITE_DESCRIPTION;
   const url = absoluteUrl(opts.path);
-  const image = absoluteUrl(opts.image ?? SITE_OG);
+  const card = cardImage(opts.image ?? SITE_OG);
+  const image = card.url;
+  const dims = card.path ? IMAGE_DIMS[card.path] : undefined;
+  const imageWidth = opts.imageWidth ?? dims?.[0];
+  const imageHeight = opts.imageHeight ?? dims?.[1];
   const imageAlt = opts.imageAlt ?? opts.title;
   const type = opts.type ?? "website";
   const jsonLd = opts.jsonLd ?? (type === "article" ? undefined : websiteJsonLd());
@@ -103,12 +127,13 @@ export function pageHead(opts: {
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      ...(image.startsWith("https://") ? [{ property: "og:image:secure_url", content: image }] : []),
       { property: "og:image:alt", content: imageAlt },
       ...(mime ? [{ property: "og:image:type", content: mime }] : []),
-      ...(opts.imageWidth && opts.imageHeight
+      ...(imageWidth && imageHeight
         ? [
-            { property: "og:image:width", content: String(opts.imageWidth) },
-            { property: "og:image:height", content: String(opts.imageHeight) },
+            { property: "og:image:width", content: String(imageWidth) },
+            { property: "og:image:height", content: String(imageHeight) },
           ]
         : []),
       ...(opts.article
