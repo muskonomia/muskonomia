@@ -12,6 +12,7 @@ export const postsNeuralinkAlex: Post[] = [
     isoDate: "2026-12-16",
     img: "/img/okladka-alex-projektuje-cad-w-warsztacie-1600x900.jpg",
     credit: "Fot. Neuralink",
+    xPostId: "2133238653333753993",
     body: [
       {
         type: "p",

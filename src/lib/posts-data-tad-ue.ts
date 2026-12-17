@@ -12,6 +12,7 @@ export const postsTadUe: Post[] = [
     isoDate: "2026-12-16",
     img: "/img/okladka-ue-glosuje-za-tesla-assisted-driving-polska-czeka-1600x900.jpg",
     credit: "Fot. RDW",
+    xPostId: "2133109556414673337",
     body: [
       {
         type: "p",

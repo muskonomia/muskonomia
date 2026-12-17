@@ -13,6 +13,7 @@ export const postsCaliforniaDriverless: Post[] = [
     img: "/img/okladka-cybercab-i280-palo-alto-1600x900.jpg",
     credit:
       "Cybercab na autostradzie I-280 koło Palo Alto w Kalifornii. Fot. Daniel Lu (dllu) / Wikimedia Commons, CC BY-SA 4.0",
+    xPostId: "2133551011469881829",
     body: [
       {
         type: "p",
