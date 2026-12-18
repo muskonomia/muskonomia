@@ -11,6 +11,7 @@ export const postsGigaBerlinOsiaga7500: Post[] = [
     date: "18 grudnia 2026",
     isoDate: "2026-12-18",
     img: "/img/okladka-giga-berlin-grunheide-z-lotu-ptaka-1600x900.jpg",
+    xPostId: "2134030928657678616",
     credit:
       "Fabryka Tesli w Grünheide pod Berlinem z lotu ptaka, lipiec 2023. Fot. Michael Wolf / Wikimedia Commons, CC BY-SA 3.0",
     body: [
