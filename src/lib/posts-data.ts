@@ -1,4 +1,5 @@
 import type { Post } from "./posts";
+import { postsSenatorowieBead } from "./posts-data-senatorowie-bead";
 import { postsStarlinkAviationMini2 } from "./posts-data-starlink-aviation-mini2";
 import { postsGigaBerlinOsiaga7500 } from "./posts-data-giga-berlin-7500";
 import { postsPgmGigaBerlin } from "./posts-data-pgm-giga-berlin";
@@ -215,6 +216,7 @@ import { postsA } from "./posts-data-a";
 import { postsB } from "./posts-data-b";
 
 export const postsData: Post[] = [
+  ...postsSenatorowieBead,
   ...postsStarlinkAviationMini2,
   ...postsGigaBerlinOsiaga7500,
   ...postsPgmGigaBerlin,
