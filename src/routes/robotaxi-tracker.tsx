@@ -474,8 +474,8 @@ function OgolnyRegistry({
 }
 
 const ROBOTAXI_LIVE = {
-  miles: 12_648_961,
-  asOf: "13 grudnia 2026",
+  miles: 15_874_556,
+  asOf: "19 grudnia 2026",
 } as const;
 
 const FLORIDA_REGISTRY = {
