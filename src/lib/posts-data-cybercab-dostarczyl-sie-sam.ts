@@ -13,6 +13,7 @@ export const postsCybercabDostarczylSieSam: Post[] = [
     img: "/img/okladka-cybercab-dostarczyl-sie-sam-austin-1600x900.jpg",
     credit:
       "Złoty Cybercab dostarczony Mattowi Holmowi w Austin. Kadr z filmu Matta Holma na X",
+    xPostId: "2135828411444592801",
     body: [
       {
         type: "p",
