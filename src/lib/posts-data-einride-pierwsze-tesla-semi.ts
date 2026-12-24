@@ -40,7 +40,7 @@ export const postsEinridePierwszeTeslaSemi: Post[] = [
       },
       {
         type: "p",
-        text: "Produkcja seryjna Semi w fabryce przy Giga Nevada w Sparks ruszyła pod koniec kwietnia 2026 roku, a [produkcję wielkoseryjną Tesla oficjalnie uruchomiła 24 września](https://muskonomia.pl/blog/tesla-semi-seryjna-produkcja-nevada), przekazując wtedy pierwsze seryjne sztuki klientom. Zakład zaprojektowano na 50 tys. ciężarówek rocznie, a w raporcie za III kwartał Tesla podała zainstalowaną moc 25 tys. Semi rocznie. Ładowanie też nie nadąża za zapowiedziami, bo 24 grudnia w USA działało publicznie [dziesięć lokalizacji Megacharger](https://evchargingstations.com/chargingnews/teslas-largest-megacharger/), choć Tesla zapowiadała ponad 30 stacji do końca roku. Można się domyślać, że dlatego większość Semi dla Einride przyjedzie dopiero w 2027 roku.",
+        text: "Produkcja seryjna Semi w fabryce przy Giga Nevada w Sparks ruszyła pod koniec kwietnia 2026 roku, a [produkcję wielkoseryjną Tesla oficjalnie uruchomiła 24 września](https://muskonomia.pl/blog/tesla-semi-seryjna-produkcja-nevada), przekazując wtedy pierwsze seryjne sztuki klientom. Zakład zaprojektowano na 50 tys. ciężarówek rocznie, a w raporcie za III kwartał Tesla podała zainstalowaną moc 25 tys. Semi rocznie. Tempo widać na placu przy fabryce: 23 grudnia na [nagraniu z drona](https://x.com/SawyerMerritt/status/2135891249471090720) naliczono tam rekordowe 85 nowych Semi wobec 53 sztuk 10 grudnia, a wideo [@HinrichsZane](https://x.com/HinrichsZane/status/2135884496901927342) pokazuje też, jak jeden ciągnik holuje dwa kolejne z uniesionymi przednimi osiami. Ładowanie też nie nadąża za zapowiedziami, bo 24 grudnia w USA działało publicznie [dziesięć lokalizacji Megacharger](https://evchargingstations.com/chargingnews/teslas-largest-megacharger/), choć Tesla zapowiadała ponad 30 stacji do końca roku. Można się domyślać, że dlatego większość Semi dla Einride przyjedzie dopiero w 2027 roku.",
       },
       { type: "h3", text: "Inne potwierdzone zamówienia" },
       {
@@ -87,7 +87,7 @@ export const postsEinridePierwszeTeslaSemi: Post[] = [
       { type: "h3", text: "Źródła" },
       {
         type: "p",
-        text: "Einride na X, Einride, Drive Tesla, EVwire, FreightWaves, Not a Tesla App, PR Newswire, Transport Topics, EVChargingStations, Trucking Dive, R.R. Plett, CCJ, TorqueNews",
+        text: "Einride na X, Einride, Drive Tesla, EVwire, FreightWaves, Not a Tesla App, PR Newswire, Transport Topics, EVChargingStations, Trucking Dive, R.R. Plett, CCJ, TorqueNews, Zanegler (@HinrichsZane) na X",
       },
     ],
   },
