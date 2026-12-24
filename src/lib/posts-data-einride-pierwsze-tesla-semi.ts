@@ -13,6 +13,7 @@ export const postsEinridePierwszeTeslaSemi: Post[] = [
     img: "/img/okladka-einride-pierwsze-tesla-semi-los-angeles-1600x900.jpg",
     credit:
       "Tesla Semi Einride pod zadaszeniem z panelami fotowoltaicznymi w Los Angeles. Fot. Adam Osborn / Einride",
+    xPostId: "2136201998491893804",
     body: [
       {
         type: "p",
