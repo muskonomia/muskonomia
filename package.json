@@ -10,7 +10,9 @@
     "js-yaml": "^4.3.3",
     "nf3": "0.3.17",
     "seroval": "^1.8.6",
-    "seroval-plugins": "^1.8.0"
+    "seroval-plugins": "^1.8.0",
+    "semver@6": "6.3.2",
+    "semver@7": ">=7.8.6"
   },
   "scripts": {
     "dev": "vite dev --host 0.0.0.0 --port 8080",
@@ -32,7 +34,7 @@
     "@tanstack/react-router": "^1.170.0",
     "@tanstack/react-start": "^1.168.0",
     "@tanstack/router-plugin": "^1.168.0",
-    "better-auth": "^1.7.14",
+    "better-auth": "^1.7.32",
     "kysely": "^0.28.5",
     "pg": "^8.16.3",
     "react": "^19.2.0",
