@@ -31,6 +31,12 @@ function RobotaxiTrackerPage() {
   const floridaTotal = FLORIDA_REGISTRY.cybercab + FLORIDA_REGISTRY.modelY;
   const texasTotal = fleet.teslaTexas?.total ?? null;
   const registryTotal = texasTotal === null ? null : texasTotal + floridaTotal;
+  const registryMs = Date.parse(fleet.teslaTexas?.asOf || fleet.registry?.generatedAt || "");
+  const rssTotals = fleet.texasRss?.totals ?? [];
+  const rssTesla = rssTotals.find((row) => row.provider === "Tesla") ?? null;
+  const rssTeslaNewer = rssTesla !== null && (!Number.isFinite(registryMs) || Date.parse(rssTesla.at) > registryMs) && rssTesla.count !== texasTotal;
+  const rssNewer = rssTotals.filter((row) => !Number.isFinite(registryMs) || Date.parse(row.at) > registryMs);
+  const dataStamp = warsawStamp(fleet.asOfMs) + (fleet.source === "snapshot" ? " (zapasowy zrzut)" : "");
 
   return (
     <div className="fsd-page relative min-h-screen bg-bg text-fg">
@@ -67,6 +73,17 @@ function RobotaxiTrackerPage() {
               <p className="mt-2 text-sm text-muted">
                 {texasTotal === null ? "" : "Teksas " + formatMiles(texasTotal) + " + Floryda " + formatMiles(floridaTotal)}
               </p>
+              {texasTotal !== null && Number.isFinite(registryMs) ? (
+                <p className="mt-1 text-xs text-muted">podział na modele, Teksas stan {registryWhen(new Date(registryMs).toISOString())}</p>
+              ) : null}
+              {rssTeslaNewer && rssTesla ? (
+                <p className="mt-2 border-t border-border/70 pt-2 text-sm">
+                  Nowsza suma: <b className="tabular-nums">{formatMiles(rssTesla.count + floridaTotal)}</b>
+                  <span className="text-muted">
+                    {" "}(Teksas {formatMiles(rssTesla.count)} według kanału robotaxitracker.com z {registryWhen(rssTesla.at)} + Floryda {formatMiles(floridaTotal)})
+                  </span>
+                </p>
+              ) : null}
               <p className="mt-1 text-xs text-muted">wpisy w rejestrach stanowych</p>
             </Tile>
             <Tile label="Mile robotaxi bez nadzoru">
@@ -78,7 +95,7 @@ function RobotaxiTrackerPage() {
             </Tile>
           </div>
           <p className="mt-3 max-w-4xl text-xs text-muted">
-            Dane: miasta i auta w ruchu z robotaxitracker.com, odczyt {warsawStamp(fleet.asOfMs)}.
+            Dane: miasta i auta w ruchu z robotaxitracker.com, stan na {dataStamp}.
             {fleet.registry?.generatedAt ? " Rejestr Teksasu z TxDMV, stan " + registryWhen(fleet.registry.generatedAt) + "." : ""}{" "}
             Rejestr Florydy z Florida DHSMV, {FLORIDA_REGISTRY.asOf}, bez automatycznego odświeżania.
           </p>
@@ -97,6 +114,25 @@ function RobotaxiTrackerPage() {
         <TexasFleetChart fleet={fleet.teslaTexas} />
 
         {/* 4. Jedna tabela rejestrów */}
+        {rssNewer.length ? (
+          <section aria-label="Nowsze sumy rejestru Teksasu" className="mt-6 rounded-2xl border border-border bg-bg/75 px-5 py-4 backdrop-blur-sm">
+            <h2 className="font-display text-xl font-semibold tracking-tight">Nowsze sumy rejestru Teksasu</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+              {rssNewer.map((row) => (
+                <li key={row.provider}>
+                  <span className="font-semibold">{row.provider}</span>{" "}
+                  <b className="tabular-nums">{formatMiles(row.count)}</b>{" "}
+                  <span className="text-muted">stan {registryWhen(row.at)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-muted">
+              Sumy z publicznego kanału aktualizacji robotaxitracker.com (dane TxDMV). Kanał podaje tylko łączną liczbę aut każdego operatora, bez podziału na modele, dlatego tabela i wykres niżej pokazują podział na modele ze stanu{" "}
+              {Number.isFinite(registryMs) ? registryWhen(new Date(registryMs).toISOString()) : dataStamp}.
+            </p>
+          </section>
+        ) : null}
+
         <OgolnyRegistry texas={fleet.teslaTexas} registry={fleet.registry} cities={fleet.cities} />
 
         {/* 5. Mile */}

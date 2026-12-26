@@ -1,5 +1,5 @@
 import https from "node:https";
-import type { RobotaxiCityBar, RobotaxiFleet, TexasRegistry, TexasRegistryRow, TexasTeslaFleet, TexasTeslaPoint } from "@/lib/robotaxi-fleet.functions";
+import type { RobotaxiCityBar, RobotaxiFleet, TexasRegistry, TexasRegistryRow, TexasRssTotal, TexasRssTotals, TexasTeslaFleet, TexasTeslaPoint } from "@/lib/robotaxi-fleet.functions";
 
 const HOST = "robotaxitracker.com";
 const DAY30 = 720 * 60 * 60 * 1000;
@@ -202,6 +202,7 @@ function buildTeslaTexas(modelsBody: string, dmvBody: string): TexasTeslaFleet |
 export async function loadRobotaxiFleet(asOfMs: number): Promise<RobotaxiFleet> {
   const empty: RobotaxiFleet = {
     ok: false,
+    source: "live",
     asOfMs,
     teslaUnsupervised: 0,
     teslaModelYUnsupervised: 0,
@@ -209,6 +210,7 @@ export async function loadRobotaxiFleet(asOfMs: number): Promise<RobotaxiFleet> 
     cities: [],
     registry: null,
     teslaTexas: null,
+    texasRss: null,
   };
   const home = await request("/");
   if (home.status !== 200 || !home.setCookie) return empty;
@@ -264,5 +266,50 @@ export async function loadRobotaxiFleet(asOfMs: number): Promise<RobotaxiFleet> 
   }
 
   const cities = [...buckets.values()].sort((a, b) => b.inService - a.inService || a.city.localeCompare(b.city, "pl"));
-  return { ok: cities.length > 0, asOfMs, teslaUnsupervised, teslaModelYUnsupervised, teslaCybercabUnsupervised, cities, registry, teslaTexas };
+  return { ok: cities.length > 0, source: "live", asOfMs, teslaUnsupervised, teslaModelYUnsupervised, teslaCybercabUnsupervised, cities, registry, teslaTexas, texasRss: null };
+}
+
+const RSS_PROVIDERS: Record<string, string> = { tesla: "Tesla", waymo: "Waymo", zoox: "Zoox", avride: "Avride" };
+
+export function parseTexasRss(xml: string): TexasRssTotals | null {
+  const latest = new Map<string, TexasRssTotal>();
+  for (const match of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const item = match[1];
+    const guid = item.match(/<guid[^>]*>\s*txdmv:([a-z0-9_-]+):\d{4}-\d{2}-\d{2}:(\d+)\s*<\/guid>/i);
+    if (!guid) continue;
+    const pub = item.match(/<pubDate>([^<]+)<\/pubDate>/);
+    if (!pub) continue;
+    const at = new Date(pub[1].trim());
+    const count = Number(guid[2]);
+    if (Number.isNaN(at.getTime()) || !Number.isFinite(count) || count <= 0) continue;
+    const key = guid[1].toLowerCase();
+    const provider = RSS_PROVIDERS[key] ?? key.charAt(0).toUpperCase() + key.slice(1);
+    const prev = latest.get(provider);
+    if (!prev || at.getTime() > Date.parse(prev.at)) latest.set(provider, { provider, count, at: at.toISOString() });
+  }
+  if (!latest.size) return null;
+  const order = ["Tesla", "Waymo", "Zoox", "Avride"];
+  const totals = [...latest.values()].sort((a, b) => {
+    const ai = order.indexOf(a.provider);
+    const bi = order.indexOf(b.provider);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.provider.localeCompare(b.provider, "pl");
+  });
+  return { totals };
+}
+
+export async function loadTexasRssTotals(): Promise<TexasRssTotals | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch("https://robotaxitracker.com/updates/rss.xml", {
+      headers: { accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8", "user-agent": "Mozilla/5.0" },
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    return parseTexasRss(await response.text());
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
