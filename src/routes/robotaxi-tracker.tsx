@@ -54,18 +54,7 @@ function RobotaxiTrackerPage() {
 
         {/* 1. Pasek podsumowania */}
         <section aria-label="Podsumowanie" className="mt-8">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <Tile label="Tesla bez kierowcy">
-              <p className="mt-2 font-display text-[2.6rem] font-semibold leading-none tabular-nums">
-                {fleet.ok ? formatMiles(fleet.teslaUnsupervised) : "brak"}
-              </p>
-              <p className="mt-2 text-sm text-muted">
-                {fleet.ok
-                  ? formatMiles(fleet.teslaCybercabUnsupervised) + " Cybercab · " + formatMiles(fleet.teslaModelYUnsupervised) + " Model Y"
-                  : "dane chwilowo niedostępne"}
-              </p>
-              <p className="mt-1 text-xs text-muted">auta widziane w ruchu</p>
-            </Tile>
+          <div className="grid gap-3 sm:grid-cols-2">
             <Tile label="Tesla w rejestrach">
               <p className="mt-2 font-display text-[2.6rem] font-semibold leading-none tabular-nums">
                 {registryTotal === null ? "brak" : formatMiles(registryTotal)}
@@ -133,7 +122,7 @@ function RobotaxiTrackerPage() {
           </section>
         ) : null}
 
-        <OgolnyRegistry texas={fleet.teslaTexas} registry={fleet.registry} cities={fleet.cities} />
+        <OgolnyRegistry texas={fleet.teslaTexas} registry={fleet.registry} cities={fleet.cities} unsupervised={fleet} />
 
         {/* 5. Mile */}
         <RobotaxiMiles />
@@ -292,10 +281,12 @@ function OgolnyRegistry({
   texas,
   registry,
   cities,
+  unsupervised,
 }: {
   texas: TexasTeslaFleet | null;
   registry: TexasRegistry | null;
   cities: RobotaxiCityBar[];
+  unsupervised: { ok: boolean; teslaUnsupervised: number; teslaCybercabUnsupervised: number; teslaModelYUnsupervised: number };
 }) {
   const rows: OgolnyRow[] = [];
   const txRows = registry?.rows ?? [];
@@ -403,6 +394,21 @@ function OgolnyRegistry({
           <li className="flex items-center gap-2"><i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-sky-400" /> Waymo</li>
           <li className="flex items-center gap-2"><i aria-hidden className="inline-block h-2.5 w-4 rounded-full bg-white" /> Zoox i inni</li>
         </ul>
+      </div>
+
+      <div className="mx-5 mt-5 rounded-xl border border-border/70 px-4 py-4 sm:mx-6 sm:px-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Tesla bez kierowcy</p>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <p className="font-display text-[2.6rem] font-semibold leading-none tabular-nums">
+            {unsupervised.ok ? formatMiles(unsupervised.teslaUnsupervised) : "brak"}
+          </p>
+          <p className="text-sm text-muted">
+            {unsupervised.ok
+              ? formatMiles(unsupervised.teslaCybercabUnsupervised) + " Cybercab · " + formatMiles(unsupervised.teslaModelYUnsupervised) + " Model Y"
+              : "dane chwilowo niedostępne"}
+          </p>
+        </div>
+        <p className="mt-2 text-xs text-muted">auta widziane w ruchu</p>
       </div>
 
       {comparison.length ? (
