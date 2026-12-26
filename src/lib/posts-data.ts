@@ -1,4 +1,5 @@
 import type { Post } from "./posts";
+import { postsPatentSpacexLaseryStarlinkMobile } from "./posts-data-patent-spacex-lasery-starlink-mobile";
 import { postsTeslaFlotaRobotaxiPolowaWaymo } from "./posts-data-tesla-flota-robotaxi-polowa-waymo";
 import { postsHornsea3PierwszyPrad } from "./posts-data-hornsea-3-pierwszy-prad";
 import { postsEinridePierwszeTeslaSemi } from "./posts-data-einride-pierwsze-tesla-semi";
@@ -221,6 +222,7 @@ import { postsA } from "./posts-data-a";
 import { postsB } from "./posts-data-b";
 
 export const postsData: Post[] = [
+  ...postsPatentSpacexLaseryStarlinkMobile,
   ...postsTeslaFlotaRobotaxiPolowaWaymo,
   ...postsHornsea3PierwszyPrad,
   ...postsEinridePierwszeTeslaSemi,
