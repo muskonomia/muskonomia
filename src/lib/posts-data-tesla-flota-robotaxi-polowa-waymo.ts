@@ -13,6 +13,7 @@ export const postsTeslaFlotaRobotaxiPolowaWaymo: Post[] = [
     img: "/img/okladka-flota-robotaxi-tesla-waymo-1600x900.jpg",
     credit:
       "Złote Cybercaby na parkingu i Waymo Ojai w Nowym Orleanie. Fot. Tesla, Infrogmation / Wikimedia Commons (CC BY-SA 4.0)",
+    xPostId: "2137151805062553688",
     body: [
       {
         type: "p",
