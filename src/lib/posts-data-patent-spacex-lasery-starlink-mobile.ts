@@ -12,6 +12,7 @@ export const postsPatentSpacexLaseryStarlinkMobile: Post[] = [
     isoDate: "2026-12-26",
     img: "/img/okladka-patent-spacex-lasery-starlink-mobile-1600x900.jpg",
     credit: "Satelita Starlink Mobile nad Ziemią. Grafika: Starlink",
+    xPostId: "2137198743447359637",
     body: [
       {
         type: "p",
