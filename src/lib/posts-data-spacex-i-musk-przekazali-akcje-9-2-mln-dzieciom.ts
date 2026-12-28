@@ -12,6 +12,7 @@ export const postsSpacexIMuskPrzekazaliAkcje92MlnDzieciom: Post[] = [
     isoDate: "2026-12-28",
     img: "/img/okladka-akcje-spacex-dzieci-trump-accounts-1600x900.jpg",
     credit: "Siedziba SpaceX w Hawthorne w Kalifornii. Fot. SpaceX / Wikimedia Commons, CC0",
+    xPostId: "2137454685741105299",
     body: [
       {
         type: "p",
