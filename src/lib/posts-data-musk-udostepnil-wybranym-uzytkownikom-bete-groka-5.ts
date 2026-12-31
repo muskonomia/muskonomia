@@ -12,6 +12,7 @@ export const postsMuskUdostepnilWybranymUzytkownikomBeteGroka5: Post[] = [
     isoDate: "2026-12-31",
     img: "/img/okladka-grok-5-beta-colossus-memphis-1600x900.jpg",
     credit: "Hala z serwerami w kampusie Colossus w Memphis. Fot. SpaceX",
+    xPostId: "2138534675341627611",
     body: [
       {
         type: "p",
