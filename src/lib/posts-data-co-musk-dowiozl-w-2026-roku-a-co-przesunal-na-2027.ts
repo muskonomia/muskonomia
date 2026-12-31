@@ -12,6 +12,7 @@ export const postsCoMuskDowiozlW2026RokuACoPrzesunalNa2027: Post[] = [
     isoDate: "2026-12-31",
     img: "/img/okladka-bilans-2026-musk-2027-1600x900.jpg",
     credit: "Starship podczas hamowania przed złapaniem na Locie 15, Cybercaby w Austin i Tesla Semi Einride w Los Angeles. Fot. SpaceX, Tesla, Einride",
+    xPostId: "2138606941769224437",
     body: [
       {
         type: "p",
