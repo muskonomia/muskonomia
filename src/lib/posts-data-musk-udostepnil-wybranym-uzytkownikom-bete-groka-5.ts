@@ -55,7 +55,7 @@ export const postsMuskUdostepnilWybranymUzytkownikomBeteGroka5: Post[] = [
       },
       {
         type: "p",
-        text: "Ogłoszenie pojawiło się dzień po tekście „New York Timesa” o trenowaniu Groka z wykorzystaniem modeli Anthropica. Musk odpowiedział wtedy, że [to on niedawno na krótko odciął korzystanie z Anthropica w SpaceX i Tesli](https://x.com/elonmusk/status/2138338069463912780) z powodu sporu o to, co nazwałby „skażonymi danymi”, a dostęp przywrócił w ciągu kilku dni. Samej bety z tym sporem nie powiązał.",
+        text: "Ogłoszenie pojawiło się dzień po [tekście „New York Timesa”](https://muskonomia.pl/blog/tesla-podpisala-dlugoterminowa-umowe-z-anthropikiem) o trenowaniu Groka z wykorzystaniem modeli Anthropica. Musk odpowiedział wtedy, że [to on niedawno na krótko odciął korzystanie z Anthropica w SpaceX i Tesli](https://x.com/elonmusk/status/2138338069463912780) z powodu sporu o to, co nazwałby „skażonymi danymi”, a dostęp przywrócił w ciągu kilku dni. Samej bety z tym sporem nie powiązał.",
       },
       { type: "h3", text: "Źródła" },
       { type: "p", text: "Elon Musk, TokenPost, OfficeChai, Wikipedia, SpaceX, muskonomia.pl" },
