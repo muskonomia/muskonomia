@@ -12,6 +12,7 @@ export const postsTeslaPokazalaOptimusaGen3: Post[] = [
     isoDate: "2027-01-01",
     img: "/img/okladka-optimus-gen-3-kadr-tesla-1600x900.jpg",
     credit: "Optimus Gen 3. Kadr z filmu Tesli",
+    xPostId: "2138894447232369042",
     body: [
       {
         type: "p",
