@@ -1,4 +1,5 @@
 import type { Post } from "./posts";
+import { postsTeslaPokazalaOptimusaGen3 } from "./posts-data-tesla-pokazala-optimusa-gen-3";
 import { postsTeslaPodpisalaDlugoterminowaUmoweZAnthropikiem } from "./posts-data-tesla-podpisala-dlugoterminowa-umowe-z-anthropikiem";
 import { postsCoMuskDowiozlW2026RokuACoPrzesunalNa2027 } from "./posts-data-co-musk-dowiozl-w-2026-roku-a-co-przesunal-na-2027";
 import { postsMuskUdostepnilWybranymUzytkownikomBeteGroka5 } from "./posts-data-musk-udostepnil-wybranym-uzytkownikom-bete-groka-5";
@@ -226,6 +227,7 @@ import { postsA } from "./posts-data-a";
 import { postsB } from "./posts-data-b";
 
 export const postsData: Post[] = [
+  ...postsTeslaPokazalaOptimusaGen3,
   ...postsTeslaPodpisalaDlugoterminowaUmoweZAnthropikiem,
   ...postsCoMuskDowiozlW2026RokuACoPrzesunalNa2027,
   ...postsMuskUdostepnilWybranymUzytkownikomBeteGroka5,
